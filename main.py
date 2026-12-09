@@ -1,2 +1,2 @@
-import main
-main.main()
+import yuno_main
+yuno_main.main()
