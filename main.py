@@ -1,0 +1,2 @@
+import Mimosa
+Mimosa.main()
