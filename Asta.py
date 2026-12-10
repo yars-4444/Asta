@@ -1,0 +1,2 @@
+import Asta
+Asta.main()
