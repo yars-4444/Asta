@@ -8,3 +8,5 @@ Checked 2026-12-17.
 - mwiede [`jsch`](https://github.com/mwiede/jsch): upstream identifies the actively maintained fork and Maven coordinates; its [BSD-style license](https://raw.githubusercontent.com/mwiede/jsch/master/LICENSE.txt) is included. The chosen JSch API provides strict/ask host-key checking and SSH direct-tcpip channels; compare the displayed host fingerprint out of band.
 
 These sources substantiate the chosen interfaces and licensing, not end-to-end VPN correctness. No native APK build or real-device test was possible in the inspected sandbox.
+
+The actual bundled AAR manifest (`AndroidManifest.xml`, package `hev.socks5.tunnel`) declares `android:minSdkVersion="29"`; Android Gradle Plugin manifest-merging output confirmed that API 26 was incompatible. The project's `minSdk` is therefore set to 29 rather than bypassing the dependency check with `tools:overrideLibrary`. Upstream project and release sources: https://github.com/heiher/hev-socks5-tunnel and https://github.com/heiher/hev-socks5-tunnel/releases/tag/2.21.0.

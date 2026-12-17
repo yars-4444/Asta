@@ -22,7 +22,7 @@ On Windows, use `gradlew.bat` instead. The debug APK is unsigned for release dis
 
 ## Build APK through GitHub Actions
 
-The repository includes `.github/workflows/android.yml`. On each push or pull request to `main`, and when manually started with **Actions > Android APK > Run workflow**, GitHub installs JDK 17 and Android SDK 35, runs `testDebugUnitTest`, builds the debug APK, and uploads `igarashi-debug-apk` as a workflow artifact. To download it on a phone, open the repository in a browser, go to **Actions**, select a successful **Android APK** run, then download the artifact ZIP. Extract the APK and install it; Android may ask you to allow installation from that browser/file manager. This debug APK is for testing, not Play Store release distribution.
+The repository includes `.github/workflows/android.yml`. On each push or pull request to `main`, and when manually started with **Actions > IGARASHI Android APK > Run workflow**, GitHub installs JDK 17 and Android SDK 35, runs `testDebugUnitTest`, builds the debug APK, and uploads `igarashi-debug-apk` as a workflow artifact. To download it on a phone, open the repository in a browser, go to **Actions**, select a successful **IGARASHI Android APK** run, then download the artifact ZIP. Extract the APK and install it; Android may ask you to allow installation from that browser/file manager. This debug APK is for testing, not Play Store release distribution.
 
 ## What is implemented
 
@@ -73,7 +73,7 @@ A corporate HTTP proxy may be entered as host/port if it allows the SSH connecti
 
 ## Device test plan
 
-Use a personal test phone with Android 8.0/API 26 or later. Install the debug APK, use only an authorized SSH server, and verify its host fingerprint before accepting it.
+Use a personal test phone with Android 10/API 29 or later. The included HEV Android library declares API 29 as its minimum. Install the debug APK, use only an authorized SSH server, and verify its host fingerprint before accepting it.
 
 1. Connect, accept Android's VPN permission dialog, then compare the SSH fingerprint to the VPS value above.
 2. After connection, check a public IPv4 address (for example `https://icanhazip.com`) and confirm it matches the VPS egress. This checks an IPv4 TCP request, not all traffic types.
