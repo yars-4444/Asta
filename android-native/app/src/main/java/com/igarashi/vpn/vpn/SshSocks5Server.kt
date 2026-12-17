@@ -84,7 +84,8 @@ internal class SshSocks5Server(private val session: Session) : AutoCloseable {
 
                 val upload = Thread({
                     try { pump(input, toSsh) } catch (_: Exception) { }
-                    finally { runCatching { ssh.sendEOF() } }
+                    // Closing JSch's channel output stream sends SSH_MSG_CHANNEL_EOF.
+                    finally { runCatching { toSsh.close() } }
                 }, "igarashi-socks5-up")
                 val download = Thread({
                     try { pump(fromSsh, output) } catch (_: Exception) { }
