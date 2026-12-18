@@ -12,3 +12,7 @@ The native Android Studio project is in [`android-native/`](android-native/READM
 4. On first VPN connection, accept Android's VPN permission request and verify the SSH host-key fingerprint out of band before trusting it.
 
 The workflow runs Android unit tests and builds a debug APK whenever Android project changes are pushed to `main`; it can also be started manually from **Actions > IGARASHI Android APK > Run workflow**. Debug APKs are for testing, not Play Store distribution. The app supports authorized SSH IPv4 TCP tunneling; read the native project README for setup and limitations, including unsupported UDP/IPv6 routing and the absence of a kill switch.
+
+## Python App Builder
+
+A separate Termux/Kivy utility for wrapping a chosen Python script into a Buildozer Android project is available in [`python-app-builder/`](python-app-builder/README.md). It has its own APK workflow: **Actions → Python App Builder APK**. This does not replace or modify the IGARASHI Android VPN app or its workflow.
