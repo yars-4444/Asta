@@ -241,16 +241,37 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: "platform-tools platforms;android-35 build-tools;35.0.0"
       - name: Install system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip \\
-            autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev \\
-            libtinfo6 cmake libffi-dev libssl-dev
+          sudo apt-get install -y git zip unzip autoconf libtool pkg-config \\
+            zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo6 cmake libffi-dev libssl-dev
+      - name: Configure Buildozer to use the installed SDK
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          if [ -z "$SDK_ROOT" ]; then echo "Android SDK path is not set"; exit 1; fi
+          mkdir -p "$SDK_ROOT/tools/bin"
+          ln -sf "$(command -v sdkmanager)" "$SDK_ROOT/tools/bin/sdkmanager"
+          export SDK_ROOT
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          spec = Path("buildozer.spec")
+          text = spec.read_text()
+          settings = f"android.sdk_path = {os.environ['SDK_ROOT']}\\nandroid.skip_update = True\\nandroid.accept_sdk_license = True\\n"
+          spec.write_text(text.replace("[app]\\n", "[app]\\n" + settings, 1))
+          PY
       - name: Install Buildozer
         run: python -m pip install --upgrade buildozer Cython==0.29.36
       - name: Build debug APK
-        run: yes | buildozer -v android debug
+        run: buildozer -v android debug
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
